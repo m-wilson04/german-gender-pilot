@@ -1,0 +1,8 @@
+roboter_co <- cooccurrences(“EUROPARL-DE”, query=”Roboter”, left=5, right=0, method=”chisquare”, verbose=F”
+roboter_df <- as.data.frame(roboter_co)
+head(roboter_df)
+lehn <– read.csv(“lehn.csv”)
+selected_data <– lehn %>% select(Sentiment,Gender)
+contingency_table <– table(selected_data$Sentiment,selected_data$Gender)
+chisq_test <– chisq.test(contingency_table)
+print(chisq_test)
