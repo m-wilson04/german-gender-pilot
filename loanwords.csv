@@ -6,10 +6,10 @@ aztekische,Tomate,food,die
 Türkischen,Joghurt,food,der
 Persischen,Kiosk,structure,der
 Iranischen,Paradies,structure,das
-englischen,Deepfake,technological,n/a
-englischen,Crowdfunding,phrase,n/a
-tschechischen,Affe,nature,n/a
-Türkischen,Tulpe,nature,n/a
+#englischen,Deepfake,technological,n/a
+#englischen,Crowdfunding,phrase,n/a
+#tschechischen,Affe,nature,n/a
+#Türkischen,Tulpe,nature,n/a
 italienische ,Ghetto,structure,das
 italienische ,Pasta,food,die
 polnische,Zloty,currency,der
@@ -21,31 +21,31 @@ italienische ,Gondel,structure,die
 italienische ,Latte,food,die
 italienische ,Zitrone,food,die
 französische,Chance,phrase,die
-Türkischen,Döner,food,n/a
+#Türkischen,Döner,food,n/a
 englischen,Cafeteria,structure,die
-englischen,Donut,food,n/a
+#englischen,Donut,food,n/a
 englischen,Lift,structure,der
 arabische,Habibi,person,der
 französische,Abonnement,technological,das
 französische,Bankett,food/structure,das
 französische,Asphalt,structure,der
-marshallesische,Bikini,person,n/a
+#marshallesische,Bikini,person,n/a
 französische,Alibi,phrase,das
-französische,Bajonett,mechanical,n/a
+#französische,Bajonett,mechanical,n/a
 französische,Amateur,person,der
-französische,Arachnide,nature,n/a
+#französische,Arachnide,nature,n/a
 französische,Chauffeur,person,der
-englischen,Beatbox,mechanical,n/a
-englischen,Carrot-Cake,food,n/a
-englischen,Deodorant,person/structure,n/a
+#englischen,Beatbox,mechanical,n/a
+#englischen,Carrot-Cake,food,n/a
+#englischen,Deodorant,person/structure,n/a
 englischen,Disko,activity,die
 englischen,Football,activity,der
 englischen,Lokomotive,mechanical,die
 englischen,Monster,mythological,das
 chienesischen,Yuan,currency,der
 englischen,Overkill,phrase,der
-englischen,Podcast,technological,n/a
-englischen,Pliozän,nature ,n/a
-hebräisch,Behemoth,mythological,n/a
-japanisch,ninja,person,n/a
-schwedisch,Troll,mythological,n/a
+#englischen,Podcast,technological,n/a
+#englischen,Pliozän,nature ,n/a
+#hebräisch,Behemoth,mythological,n/a
+#japanisch,ninja,person,n/a
+#schwedisch,Troll,mythological,n/a
