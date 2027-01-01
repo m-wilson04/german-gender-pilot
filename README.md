@@ -1,6 +1,6 @@
 # Grammatical Gender and Semantic Category in German Loanwords in R
 
-This pilot study, created for a Text & Corpus Analysis class, asks whether the semantic categories shared by gendered German nouns also hold for a small set of 50 loanwords (33 with gender data in the corpus). Loanwords were picked by hand from various online lists of borrowed German terms and coded by semantic category in a spreadsheet. Gender data from the EUROPARL-DE corpus were available for 33; the other 17 are commented out with `#` in the dataset and excluded. The test found no significant association; the sample is too small to support conclusions.
+This pilot study, created for a Text & Corpus Analysis class, asks whether the semantic categories shared by gendered German nouns also hold for a small set of 50 loanwords (33 with gender data in the corpus). Loanwords were picked by hand from various online lists of borrowed German terms and coded by semantic category in a spreadsheet. Gender data from the EUROPARL-DE corpus were available for 33; the other 17 are commented out with `#` in the dataset and excluded. The test found no significant association (simulated p = 0.33); the sample is too small to support conclusions.
 
 The code here was reproduced from a paper written about the study.
 
@@ -15,13 +15,13 @@ The code here was reproduced from a paper written about the study.
 * [`loanwords.csv`](loanwords.csv) : Dataset
 
 Column | Description\
-SourceLanguage | Language the word was borrowed from (as a German adjective)\
+SourceLang | Language the word was borrowed from (as a German adjective)\
 Loanword | German loanword\
 SemanticCategory | Semantic category assigned by hand, one per word: mechanical, food, mythological, structure, technological, phrase, nature, currency, person, activity\
 Article | Grammatical gender as the article der/die/das; NA if none found in use
 
 ## 1. Co-occurrence Analysis (`EUROPARL-DE`)
-This step lists words in the five positions before the German loanword *Roboter*. It is exploratory and used as a case study.
+This step lists the words found in the five positions before a loanword in EUROPARL-DE, to find articles used on the word/how a word was gendered. Roboter is shown here as an example.
 ```r
 library(polmineR)
 
@@ -48,7 +48,6 @@ head(roboter_df)
 5      bekannten    6751             639         1       638 7.675823e-04
 6    Einwanderer   25060            1068         1      1067 1.282908e-03
 ```
-The rows shown each co-occur with *Roboter* only once, so they do not support conclusions about its usage or gender.
 
 ## 2. Simulated Chi-Square Test
 ```r
