@@ -58,6 +58,9 @@ loanwords <- read.csv("loanwords.csv", comment.char = "#")
 selected_data <- loanwords %>% select(SemanticCategory, Article)
 contingency_table <- table(selected_data$SemanticCategory, selected_data$Article)
 
+#Run a simulated chi-sq test, since N is so small
+set.seed(123)
+chisq_test <- chisq.test(contingency_table, simulate.p.value = TRUE, B = 10000)
 print(chisq_test)
 ```
 
