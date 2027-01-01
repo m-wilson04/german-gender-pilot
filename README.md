@@ -1,15 +1,27 @@
-# Notable Distribution of Grammatical Gender in German Loanwords in R
+# Grammatical Gender and Semantic Category in German Loanwords in R
 
-This project is a pilot study created for a Text & Corpus class to observe if an established correlation (shared sentiment) between gendered German nouns also applies to a set of 50 loanwords. Loanwords were picked at random from popular lists of German words with foreign sources and plotted into a spreadsheet by sentiments commonly shared by gendered nouns. These words were then indexed within the EUROPARL-DE corpus and analyzed using a chi-square test of independence, which determined that there was no significant correlation between the sentiment of each given noun and the gender used for it in the corpus. This is likely due to other factors such as the sound of each word ending.
+This pilot study, created for a Text & Corpus Analysis class, asks whether the semantic categories shared by gendered German nouns also hold for a small set of 50 loanwords (33 with gender data in the corpus). Loanwords were picked by hand from various online lists of borrowed German terms and coded by semantic category in a spreadsheet. Gender data from the EUROPARL-DE corpus were available for 33; the other 17 are commented out with `#` in the dataset and excluded. The test found no significant association; the sample is too small to support conclusions.
+
+The code here was reproduced from a paper written about the study.
 
 ---
+## Requirements
+- R (RStudio 2025.09.0 Build 387)
+- R packages `polmineR` and `dplyr`
+- A local, registered copy of the EUROPARL-DE corpus
 
 ## Files
 * [`r_analysis.R`](r_analysis.R) : RStudio code for co-occurence/chi-sq analysis
-* [`lehn.csv`](lehn.csv) — Dataset
+* [`loanwords.csv`](loanwords.csv) : Dataset
+
+Column | Description\
+SourceLanguage | Language the word was borrowed from (as a German adjective)\
+Loanword | German loanword\
+SemanticCategory | Semantic category assigned by hand, one per word: mechanical, food, mythological, structure, technological, phrase, nature, currency, person, activity\
+Article | Grammatical gender as the article der/die/das; NA if none found in use
 
 ## 1. Co-occurrence Analysis (`EUROPARL-DE`)
-
+This step lists words in the five positions before the German loanword *Roboter*. It is exploratory and used as a case study.
 ```r
 library(polmineR)
 
@@ -36,25 +48,23 @@ head(roboter_df)
 5      bekannten    6751             639         1       638 7.675823e-04
 6    Einwanderer   25060            1068         1      1067 1.282908e-03
 ```
+The rows shown each co-occur with *Roboter* only once, so they do not support conclusions about its usage or gender.
 
-## 2. Chi-Square Test
-
+## 2. Simulated Chi-Square Test
 ```r
 library(dplyr)
 
-lehn <- read.csv("lehn.csv")
-selected_data <- lehn %>% select(Sentiment, Gender)
-
-contingency_table <- table(selected_data$Sentiment, selected_data$Gender)
-chisq_test <- chisq.test(contingency_table)
+loanwords <- read.csv("loanwords.csv", comment.char = "#")
+selected_data <- loanwords %>% select(SemanticCategory, Article)
+contingency_table <- table(selected_data$SemanticCategory, selected_data$Article)
 
 print(chisq_test)
 ```
 
 **Console Output:**
 ```text
-	Pearson's Chi-squared test
+	Pearson's Chi-squared test with simulated p-value (based on 10000 replicates)
 
 data:  contingency_table
-X-squared = 38.856, df = 36, p-value = 0.3423
+X-squared = 22.285, df = NA, p-value = 0.3284
 ```
