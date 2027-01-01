@@ -10,16 +10,16 @@ Iranischen,Paradies,structure,das
 #englischen,Crowdfunding,phrase,n/a
 #tschechischen,Affe,nature,n/a
 #Türkischen,Tulpe,nature,n/a
-italienische ,Ghetto,structure,das
-italienische ,Pasta,food,die
+italienische,Ghetto,structure,das
+italienische,Pasta,food,die
 polnische,Zloty,currency,der
 russische,Rubel,currency,der
-italienische ,Lava,nature,die
+italienische,Lava,nature,die
 französische,Banderole,currency,die
 französische,Bonbon,food,das
-italienische ,Gondel,structure,die
-italienische ,Latte,food,die
-italienische ,Zitrone,food,die
+italienische,Gondel,structure,die
+italienische,Latte,food,die
+italienische,Zitrone,food,die
 französische,Chance,phrase,die
 #Türkischen,Döner,food,n/a
 englischen,Cafeteria,structure,die
@@ -45,7 +45,7 @@ englischen,Monster,mythological,das
 chienesischen,Yuan,currency,der
 englischen,Overkill,phrase,der
 #englischen,Podcast,technological,n/a
-#englischen,Pliozän,nature ,n/a
+#englischen,Pliozän,nature,n/a
 #hebräisch,Behemoth,mythological,n/a
 #japanisch,ninja,person,n/a
 #schwedisch,Troll,mythological,n/a
