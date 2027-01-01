@@ -1,8 +1,25 @@
-roboter_co <- cooccurrences(“EUROPARL-DE”, query=”Roboter”, left=5, right=0, method=”chisquare”, verbose=F”
+library(polmineR)
+
+roboter_co <- cooccurrences(
+  "EUROPARL-DE",
+  query = "Roboter",
+  left = 5,
+  right = 0,
+  method = "chisquare",
+  verbose = FALSE
+)
+
 roboter_df <- as.data.frame(roboter_co)
 head(roboter_df)
-lehn <– read.csv(“lehn.csv”, comment="#")
-selected_data <– lehn %>% select(SemanticCategory,Article)
-contingency_table <– table(selected_data$SemanticCategory,selected_data$Article)
-chisq_test <– chisq.test(contingency_table)
+
+
+library(dplyr)
+
+loanwords <- read.csv("loanwords.csv", comment.char = "#")
+selected_data <- loanwords %>% select(SemanticCategory, Article)
+contingency_table <- table(selected_data$SemanticCategory, selected_data$Article)
+
+#Run a simulated chi-sq test, since N is so small
+set.seed(123)
+chisq_test <- chisq.test(contingency_table, simulate.p.value = TRUE, B = 10000)
 print(chisq_test)
